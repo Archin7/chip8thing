@@ -7,7 +7,16 @@ import sys
 def region(addr, rom_len):
     """Return the name of the region that holds `addr`."""
     # TODO: INTERPRETER, FONT, ROM, FREE or INVALID, as described in the exercise.
-    return ""
+    if addr >= 0x050 and addr <= 0x09F:
+        return "FONT"
+    elif (addr >= 0x000 and addr < 0x050) or (addr > 0x09F and addr <= 0x1FF):
+        return "INTERPRETER"
+    elif addr >= 0x200 and addr <= (0x200 + rom_len - 1):
+        return "ROM"
+    elif addr <= 0xFFF:
+        return "FREE"
+    else:
+        return "INVALID"
 
 
 def main():
